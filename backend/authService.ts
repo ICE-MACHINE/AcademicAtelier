@@ -1,5 +1,5 @@
-import { AppDataSource } from "./data-source.ts";
-import { User, UserRole } from "./entities.ts";
+import { AppDataSource } from "./data-source.js";
+import { User, UserRole } from "./entities.js";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 

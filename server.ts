@@ -3,9 +3,10 @@ import express from "express";
 import cors from "cors";
 import path from "path";
 import { createServer as createViteServer } from "vite";
-import { AppDataSource } from "./backend/data-source.ts";
-import authRoutes from "./backend/routes/auth.routes.ts";
-import courseRoutes from "./backend/routes/course.routes.ts";
+import { AppDataSource } from "./backend/data-source.js";
+import authRoutes from "./backend/routes/auth.routes.js";
+import courseRoutes from "./backend/routes/course.routes.js";
+import { fileURLToPath } from "url";
 
 async function startServer() {
   // Initialize Database
@@ -17,8 +18,7 @@ async function startServer() {
   }
 
   const app = express();
-  const PORT = 3000;
-
+  const PORT = parseInt(process.env.PORT || "3000", 10);
   app.use(cors());
   app.use(express.json());
 
@@ -35,7 +35,10 @@ async function startServer() {
     });
     app.use(vite.middlewares);
   } else {
-    const distPath = path.join(process.cwd(), "dist");
+    const __filename = fileURLToPath(import.meta.url);
+    const __dirname = path.dirname(__filename);
+
+    const distPath = path.resolve(__dirname, "../dist");
     app.use(express.static(distPath));
     app.get("*", (req, res) => {
       res.sendFile(path.join(distPath, "index.html"));

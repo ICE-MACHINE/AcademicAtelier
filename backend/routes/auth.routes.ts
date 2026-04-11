@@ -1,7 +1,7 @@
 import { Router } from "express";
-import { AuthService } from "../authService.ts";
-import { authMiddleware, AuthRequest } from "../middleware.ts";
-import { validate } from "../validation.ts";
+import { AuthService } from "../authService.js";
+import { authMiddleware, AuthRequest } from "../middleware.js";
+import { validate } from "../validation.js";
 
 const router = Router();
 

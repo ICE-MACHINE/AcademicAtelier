@@ -1,5 +1,5 @@
-import { AppDataSource } from "./data-source.ts";
-import { Course, User, Enrollment, Favorite } from "./entities.ts";
+import { AppDataSource } from "./data-source.js";
+import { Course, User, Enrollment, Favorite } from "./entities.js";
 
 const courseRepository = AppDataSource.getRepository(Course);
 const enrollmentRepository = AppDataSource.getRepository(Enrollment);

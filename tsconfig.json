@@ -1,18 +1,19 @@
 {
   "compilerOptions": {
+    "outDir": "./dist",
     "target": "ES2022",
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
     "useDefineForClassFields": false,
     "strictPropertyInitialization": false,
-    "module": "ESNext",
+    "module": "nodenext",
     "lib": [
       "ES2022",
       "DOM",
       "DOM.Iterable"
     ],
     "skipLibCheck": true,
-    "moduleResolution": "bundler",
+    "moduleResolution": "nodenext",
     "isolatedModules": true,
     "moduleDetection": "force",
     "allowJs": true,
@@ -22,7 +23,9 @@
         "./*"
       ]
     },
-    "allowImportingTsExtensions": true,
-    "noEmit": true
-  }
+  },
+  "include": [
+    "server.ts",
+    "backend/**/*",
+    ],
 }

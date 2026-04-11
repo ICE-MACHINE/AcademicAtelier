@@ -1,6 +1,6 @@
 import "reflect-metadata";
 import { DataSource } from "typeorm";
-import { User, Course, Enrollment, Favorite } from "./entities.ts";
+import { User, Course, Enrollment, Favorite } from "./entities.js";
 import dotenv from "dotenv";
 
 dotenv.config();
