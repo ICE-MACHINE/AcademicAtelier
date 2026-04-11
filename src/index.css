@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-headline: "Manrope", "Lexend", "Plus Jakarta Sans", sans-serif;
+
+  --color-primary: #003d9b;
+  --color-primary-container: #0052cc;
+  --color-on-primary: #ffffff;
+  --color-surface: #f4faff;
+  --color-surface-container: #d9f2ff;
+  --color-surface-container-low: #e6f6ff;
+  --color-surface-container-high: #ceedfd;
+  --color-surface-container-highest: #c9e7f7;
+  --color-on-surface: #001f2a;
+  --color-on-surface-variant: #434654;
+  --color-outline: #737685;
+  --color-outline-variant: #c3c6d6;
+  --color-secondary: #4c5d8d;
+  --color-secondary-container: #b6c8fe;
+  --color-tertiary: #7b2600;
+  --color-tertiary-container: #a33500;
+  --color-error: #ba1a1a;
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-on-surface font-sans;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-headline;
+  }
+}
+
+/* MUI Overrides for Tailwind integration */
+.MuiButton-root {
+  text-transform: none !important;
+  font-weight: 700 !important;
+}
+
+.MuiTextField-root .MuiFilledInput-root {
+  background-color: var(--color-surface-container-low) !important;
+  border-radius: 0.75rem !important;
+}
+
+.MuiTextField-root .MuiFilledInput-root:hover {
+  background-color: var(--color-surface-container-high) !important;
+}
+
+.MuiTextField-root .MuiFilledInput-root.Mui-focused {
+  background-color: var(--color-surface-container-high) !important;
+}
